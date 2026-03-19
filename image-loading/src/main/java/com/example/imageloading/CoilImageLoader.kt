@@ -24,6 +24,8 @@ class CoilImageLoader(
     diskCacheName: String = "coil_cache",
 ) : BenchmarkImageLoader {
 
+    private val cacheDir = File(context.cacheDir, diskCacheName)
+
     private val imageLoader = ImageLoader.Builder(context)
         .memoryCache {
             MemoryCache.Builder()
@@ -68,5 +70,10 @@ class CoilImageLoader(
 
     override fun clearDiskCache() {
         imageLoader.diskCache?.clear()
+    }
+
+    override fun cleanup() {
+        imageLoader.shutdown()
+        cacheDir.deleteRecursively()
     }
 }

@@ -9,4 +9,5 @@ interface BenchmarkImageLoader {
     suspend fun loadBitmap(uri: Uri, width: Int, height: Int): Bitmap
     fun clearMemoryCache()
     fun clearDiskCache()
+    fun cleanup()
 }

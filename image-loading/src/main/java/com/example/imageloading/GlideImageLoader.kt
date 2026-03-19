@@ -9,6 +9,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.GlideBuilder
 import com.bumptech.glide.load.engine.cache.InternalCacheDiskCacheFactory
 import com.bumptech.glide.load.engine.cache.LruResourceCache
+import java.io.File
 import java.util.concurrent.CountDownLatch
 
 class GlideImageLoader(
@@ -19,6 +20,7 @@ class GlideImageLoader(
 ) : BenchmarkImageLoader {
 
     private val appContext = context.applicationContext
+    private val cacheDir = File(appContext.cacheDir, diskCacheName)
 
     init {
         Glide.tearDown()
@@ -74,5 +76,10 @@ class GlideImageLoader(
 
     override fun clearDiskCache() {
         Glide.get(appContext).clearDiskCache()
+    }
+
+    override fun cleanup() {
+        Glide.tearDown()
+        cacheDir.deleteRecursively()
     }
 }

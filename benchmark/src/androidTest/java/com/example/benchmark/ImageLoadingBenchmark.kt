@@ -93,6 +93,7 @@ class ImageLoadingBenchmark {
         benchmarkRule.measureRepeated {
             runBlocking { loader.loadBitmap(imageUrl, 100, 100) }
         }
+        loader.cleanup()
     }
 
     @Test
@@ -101,10 +102,12 @@ class ImageLoadingBenchmark {
 
         benchmarkRule.measureRepeated {
             runWithTimingDisabled {
+                loader?.cleanup()
                 loader = newCoilLoader(uniqueCacheName("coil"))
             }
             runBlocking { loader!!.loadBitmap(imageUrl, 100, 100) }
         }
+        loader?.cleanup()
     }
 
     // -- Coil: Byte array benchmarks --
@@ -119,6 +122,7 @@ class ImageLoadingBenchmark {
             }
             runBlocking { loader.loadBitmap(imageBytes, 100, 100) }
         }
+        loader.cleanup()
     }
 
     // -- Coil: Asset benchmarks --
@@ -131,6 +135,7 @@ class ImageLoadingBenchmark {
         benchmarkRule.measureRepeated {
             runBlocking { loader.loadBitmap(assetUri, 100, 100) }
         }
+        loader.cleanup()
     }
 
     @Test
@@ -139,10 +144,12 @@ class ImageLoadingBenchmark {
 
         benchmarkRule.measureRepeated {
             runWithTimingDisabled {
+                loader?.cleanup()
                 loader = newCoilLoader(uniqueCacheName("coil"))
             }
             runBlocking { loader!!.loadBitmap(assetUri, 100, 100) }
         }
+        loader?.cleanup()
     }
 
     // -- Glide: Network benchmarks --
@@ -155,6 +162,7 @@ class ImageLoadingBenchmark {
         benchmarkRule.measureRepeated {
             runBlocking { loader.loadBitmap(imageUrl, 100, 100) }
         }
+        loader.cleanup()
     }
 
     @Test
@@ -163,10 +171,12 @@ class ImageLoadingBenchmark {
 
         benchmarkRule.measureRepeated {
             runWithTimingDisabled {
+                loader?.cleanup()
                 loader = newGlideLoader(uniqueCacheName("glide"))
             }
             runBlocking { loader!!.loadBitmap(imageUrl, 100, 100) }
         }
+        loader?.cleanup()
     }
 
     // -- Glide: Byte array benchmarks --
@@ -181,6 +191,7 @@ class ImageLoadingBenchmark {
             }
             runBlocking { loader.loadBitmap(imageBytes, 100, 100) }
         }
+        loader.cleanup()
     }
 
     // -- Glide: Asset benchmarks --
@@ -193,6 +204,7 @@ class ImageLoadingBenchmark {
         benchmarkRule.measureRepeated {
             runBlocking { loader.loadBitmap(assetUri, 100, 100) }
         }
+        loader.cleanup()
     }
 
     @Test
@@ -201,10 +213,12 @@ class ImageLoadingBenchmark {
 
         benchmarkRule.measureRepeated {
             runWithTimingDisabled {
+                loader?.cleanup()
                 loader = newGlideLoader(uniqueCacheName("glide"))
             }
             runBlocking { loader!!.loadBitmap(assetUri, 100, 100) }
         }
+        loader?.cleanup()
     }
 
     // -- Coil: Batch network benchmarks --
@@ -215,6 +229,7 @@ class ImageLoadingBenchmark {
 
         benchmarkRule.measureRepeated {
             runWithTimingDisabled {
+                loader?.cleanup()
                 loader = newCoilLoader(uniqueCacheName("coil"))
             }
             runBlocking {
@@ -223,6 +238,7 @@ class ImageLoadingBenchmark {
                 }
             }
         }
+        loader?.cleanup()
     }
 
     // -- Glide: Batch network benchmarks --
@@ -233,6 +249,7 @@ class ImageLoadingBenchmark {
 
         benchmarkRule.measureRepeated {
             runWithTimingDisabled {
+                loader?.cleanup()
                 loader = newGlideLoader(uniqueCacheName("glide"))
             }
             runBlocking {
@@ -241,6 +258,7 @@ class ImageLoadingBenchmark {
                 }
             }
         }
+        loader?.cleanup()
     }
 
     private fun createSolidColorPng(width: Int, height: Int, color: Int): ByteArray {
